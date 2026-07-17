@@ -1,0 +1,26 @@
+server:
+  port: ${SERVER_PORT:8080}
+
+spring:
+  application:
+    name: super-mail
+  datasource:
+    url: ${DATABASE_URL:jdbc:postgresql://localhost:5432/super_mail}
+    username: ${DATABASE_USERNAME:super_mail}
+    password: ${DATABASE_PASSWORD:super_mail}
+  data:
+    redis:
+      host: ${REDIS_HOST:localhost}
+      port: ${REDIS_PORT:6379}
+  flyway:
+    enabled: ${FLYWAY_ENABLED:true}
+
+app:
+  encryption-key: ${APP_ENCRYPTION_KEY:}
+  encryption-key-version: ${APP_ENCRYPTION_KEY_VERSION:v1}
+  ai:
+    allow-local-destinations: ${APP_AI_ALLOW_LOCAL_DESTINATIONS:false}
+
+logging:
+  level:
+    com.supermail: ${APP_LOG_LEVEL:DEBUG}

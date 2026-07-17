@@ -1,0 +1,28 @@
+export type Session = { userId: string; email: string };
+export type Account = { id: string; providerType: string; email: string; status: string };
+export type MailFolder = { id: string; accountId: string; providerId: string; name: string };
+export type FolderMode = 'INBOX' | 'SENT';
+export type MessageSummary = { id: string; accountId: string; folder: FolderMode; fromAddress: string; toAddresses: string; subject: string; occurredAt: string; isRead: boolean };
+export type MessageDetail = MessageSummary & { bodyText: string; bodyHtml?: string | null };
+export type MailSummaryActionItem = { task: string; owner: string; deadline: string };
+export type MailSummaryResponse = {
+  generated: boolean;
+  overview: string | null;
+  keyPoints: string[];
+  actionItems: MailSummaryActionItem[];
+  importantFacts: string[];
+  risks: string[];
+  sourceTruncated: boolean | null;
+  model: string | null;
+  generatedAt: string | null;
+};
+export type AiSettings = { configured: boolean; baseUrl?: string; model?: string; maskedApiKey?: string; requestTimeoutSeconds?: number; enabled?: boolean; updatedAt?: string };
+export type AiSettingsDraft = { configured: boolean; baseUrl: string; model: string; apiKey: string; maskedApiKey?: string; requestTimeoutSeconds: number; enabled: boolean };
+export type AiConnectionTestResult = { success: boolean; model: string; latencyMs: number };
+export type SettingsTab = 'accounts' | 'ai';
+export type AiSettingsLoadState = { status: 'idle' } | { status: 'loading' } | { status: 'loaded' } | { status: 'error'; error: string };
+export type AiSettingsLoadTrigger = 'open' | 'retry';
+export type AiSettingsRequestIdentity = { userId: string; generation: number };
+export type AiSettingsSessionContext = AiSettingsRequestIdentity & { signal: AbortSignal };
+export type ToastVariant = 'success' | 'error' | 'info';
+export type ToastNotice = { message: string; variant: ToastVariant };

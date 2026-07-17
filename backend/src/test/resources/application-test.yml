@@ -1,0 +1,8 @@
+spring:
+  flyway:
+    enabled: false
+
+app:
+  encryption-key: MDEyMzQ1Njc4OWFiY2RlZjAxMjM0NTY3ODlhYmNkZWY=
+  ai:
+    allow-local-destinations: false

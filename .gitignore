@@ -1,0 +1,12 @@
+.env
+node_modules/
+backend/target/
+frontend/dist/
+.DS_Store
+.idea/
+*.iml
+.gradle/
+backend/build/
+logs/
+backend/logs/
+.superpowers/
